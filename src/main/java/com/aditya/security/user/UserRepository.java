@@ -2,6 +2,8 @@ package com.aditya.security.user;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface UserRepository extends JpaRepository<User, Integer> {
-    User findByEmail(String email); //Optional
+    Optional<User> findByEmail(String email); //Returns Optional wrapper
 }

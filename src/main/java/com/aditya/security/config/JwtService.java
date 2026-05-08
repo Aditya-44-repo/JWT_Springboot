@@ -13,6 +13,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+
+//This class is used to generate the jwt token and to extract the userEmail(userName) from the jwt token and to validate the jwt token and to check if the token is expired or not
 @Service
 public class JwtService {
 
@@ -49,7 +51,20 @@ public class JwtService {
                 .compact();
     }
 
+    //This function is used to check weather the token is valid or not
+    //we need userdetails to check it the token is related to that user or not
+    public boolean isTokenValid(String token, UserDetails userDetails){
+        final String username=extractUsername(token);
+        return (username.equals (userDetails .getUsername())) && !isTokenExpired(token);
+    }
 
+    public boolean isTokenExpired(String token){
+        return extractTokenExpiration(token).before(new Date());
+    }
+
+    private Date extractTokenExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
 
     private Claims extractAllClaims(String token){
         return Jwts.parser()
